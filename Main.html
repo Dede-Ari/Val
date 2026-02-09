@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to bottom right, pink, lightcoral);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    .frame {
+      width: 300px;
+      height: 300px;
+      border: 10px solid rgba(255, 0, 93, 0.997);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption {
+      font-size: 24px;
+      font-weight: bold;
+      color: rgb(0, 0, 0);
+      display: inline-block;
+      animation: heartbeat 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes heartbeat {
+      0% {
+        transform: scale(1);
+      }
+
+      20% {
+        transform: scale(1.2);
+      }
+
+      40% {
+        transform: scale(1);
+      }
+
+      60% {
+        transform: scale(1.2);
+      }
+
+      80% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .love {
+      position: absolute;
+      top: -50px;
+      color: red;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .buttons button {
+      padding: 10px 20px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background-color: lightgreen;
+    }
+
+    .no {
+      background-color: lightcoral;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="frame">
+      <img src="oke.gif" alt="Valentine GIF">
+    </div>
+    <div class="caption">Cinta, Do You Love me??</div>
+    <div class="buttons">
+      <button class="yes" onclick="window.location.href='Main2.html'">Yes</button>
+      <button class="no" onclick="moveNo()">No</button>
+    </div>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.classList.add("love");
+      heart.innerText = "💘";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 40) + "px";
+      const duration = 3 + Math.random() * 5;
+      heart.style.animationDuration = duration + "s";
+      heart.style.animationDelay = Math.random() * 2 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000 + 2000);
+    }
+
+    setInterval(createHeart, 300);
+
+    function moveNo() {
+      const noBtn = document.querySelector(".no");
+      const container = document.querySelector(".buttons");
+
+      // acak posisi tombol No
+      const randomX = Math.floor(Math.random() * 200) - 100;
+      const randomY = Math.floor(Math.random() * 100) - 50;
+
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+  </script>
+</body>
+
+</html>

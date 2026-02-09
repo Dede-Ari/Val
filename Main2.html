@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Web</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('3.jpg') no-repeat center center/cover;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      color: #ffffff;
+      font-size: 60px;
+      margin: 40px 20px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 40px;
+      border: 2px solid #fff;
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(231, 84, 128, 0.8), rgba(255, 182, 193, 0.8));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1000px;
+      flex-wrap: wrap;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      border: 2px solid #fff;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-bottom: 2px solid #e75480;
+    }
+
+    .card p {
+      padding: 15px;
+    }
+
+    .description {
+      margin: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.7), rgba(231, 84, 128, 0.7));
+      color: #fff;
+      font-style: italic;
+      animation: pulse 2s infinite;
+    }
+
+    .description span {
+      display: inline-block;
+      animation: textPulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(231, 84, 128, 0.6);
+      }
+
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(231, 84, 128, 0.9);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(231, 84, 128, 0.6);
+      }
+    }
+
+    @keyframes textPulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .romance {
+      margin: 50px 20px;
+      text-align: center;
+      background: rgba(255, 182, 193, 0.85);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      font-size: 22px;
+      color: #fff;
+      font-style: italic;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+      position: relative;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .love {
+      position: absolute;
+      font-size: 28px;
+      color: #ff3366;
+      animation: pop 2s ease-in-out infinite;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.8);
+        opacity: 0.6;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 40px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        padding: 10px 20px;
+      }
+
+      .card {
+        width: 90%;
+      }
+
+      .romance {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 32px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .romance {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Happy Valentine Day 💖</h1>
+
+  <div class="subtitle">
+    We must trust our process and never underestimate every step, cause it important
+    <br><br>
+    <button id="playBtn" style="
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    color:#fff;
+    background:linear-gradient(135deg,#e75480,#ffb6c1);
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  ">
+      🎵 Klik Ini Cinta
+    </button>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <img src="1.jpg" alt="Foto 1">
+      <p>HIHI First Date.</p>
+      <div class="description"><span>HOW CAN I TALK TO YOUR PARENTS...</span></div>
+    </div>
+    <div class="card">
+      <img src="2.jpg" alt="Foto 2">
+      <p>Hari ketika kita enjoy sunset.</p>
+      <div class="description"><span>Moments is matter...</span></div>
+    </div>
+    <div class="card">
+      <img src="4.jpg" alt="Foto 3">
+      <p>MK Kamu buat muka aku jadi bencong.</p>
+      <div class="description"><span>Trust me I LOVE IT...</span></div>
+    </div>
+  </div>
+
+  <!-- Kolom romance -->
+  <div class="romance" id="romance">
+    "Love is not about how many days, months, or years we’ve been together. <br>
+    It’s about how much we love each other every single day, Im Sorry About Everything Honey, I Love You So Much."
+  </div>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop>
+    <source src="lagu.mp4" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+  </audio>
+
+  <script>
+    const audio = document.getElementById("bg-music");
+    const playBtn = document.getElementById("playBtn");
+
+    playBtn.addEventListener("click", () => {
+      audio.play();
+      playBtn.style.display = "none"; // sembunyikan tombol setelah musik jalan
+    });
+  </script>
+  <script>
+    // Bunga jatuh selama 15 detik
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.textContent = "🌸";
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 5000);
+    }
+    let flowerInterval = setInterval(createFlower, 300);
+    setTimeout(() => clearInterval(flowerInterval), 15000);
+
+    // Love popup di sekitar romance
+    const romance = document.getElementById("romance");
+    const positions = [
+      { top: "-20px", left: "10%" },
+      { top: "-20px", right: "10%" },
+      { bottom: "-20px", left: "20%" },
+      { bottom: "-20px", right: "20%" },
+      { top: "50%", left: "-30px" },
+      { top: "50%", right: "-30px" }
+    ];
+    positions.forEach(pos => {
+      const love = document.createElement("div");
+      love.className = "love";
+      love.textContent = "❤️";
+      Object.assign(love.style, pos);
+      romance.appendChild(love);
+    });
+  </script>
+</body>
+
+</html>
